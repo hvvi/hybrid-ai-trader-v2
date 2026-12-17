@@ -1,0 +1,25 @@
+name: V2 Multi-asset paper trader
+on:
+  workflow_dispatch:
+  # Enable schedule only after reviewing manual runs and persistence.
+  # schedule:
+  #   - cron: '17 2 * * *'
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-v2.txt
+      - run: python -m unittest discover -s tests -p 'test_v2.py'
+      - run: python run_v2.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-paper-results
+          path: |
+            data/v2_paper_portfolio.json
+            data/v2_decisions.jsonl
