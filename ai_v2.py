@@ -1,5 +1,5 @@
 """Groq advisory signal; failures are HOLD (never silent algorithmic substitution)."""
-import json,os,urllib.request
+import json, os, urllib.request, urllib.error
 MODEL='openai/gpt-oss-120b'
 def signal(symbol,frame,has_position=False):
     key=os.getenv('GROQ_API_KEY','')
@@ -19,5 +19,15 @@ def signal(symbol,frame,has_position=False):
         if action not in ('BUY','SELL','HOLD'): raise ValueError('Invalid AI action')
         if action=='SELL' and not has_position: action='HOLD'
         return action,str(answer.get('reason','No explanation'))[:300]
+    except urllib.error.HTTPError as exc:
+        return (
+            "HOLD",
+            f"Groq HTTP {exc.code}; request rejected"
+        )
+
     except Exception as exc:
-        return 'HOLD',f'AI error ({type(exc).__name__}); fail closed'
+        return (
+            "HOLD",
+            f"AI error ({type(exc).__name__}); fail closed"
+        )
+
