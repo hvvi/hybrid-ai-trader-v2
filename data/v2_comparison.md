@@ -1,11 +1,11 @@
 # V2 paper portfolio comparison
 
-Updated: 2026-12-18T08:28:41.233250+00:00
+Updated: 2026-12-19T08:05:41.835334+00:00
 
 | Metric | Algorithmic | Groq AI |
 |---|---:|---:|
-| Equity USD | $99.99 | $100.00 |
-| Return from $100 | -0.01% | +0.00% |
+| Equity USD | $99.96 | $100.00 |
+| Return from $100 | -0.04% | +0.00% |
 | Cash USD | $89.99 | $100.00 |
 | Trades | 1 | 0 |
 | Open positions | 1 | 0 |
