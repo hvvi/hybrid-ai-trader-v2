@@ -1,6 +1,6 @@
 # V2 paper portfolio comparison
 
-Updated: 2026-12-22T09:09:44.987538+00:00
+Updated: 2026-12-23T08:54:48.165888+00:00
 
 | Metric | Algorithmic | Groq AI |
 |---|---:|---:|
